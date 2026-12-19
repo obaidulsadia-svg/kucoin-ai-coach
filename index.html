@@ -1,71 +1,23 @@
 <!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>KuCoin AI Trading Coach</title>
-<link rel="manifest" href="manifest.json">
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>KuCoin AI Trading Coach</title><link rel="manifest" href="manifest.json">
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#0b1220;color:#eef3fb}
-*{box-sizing:border-box}body{margin:0;padding:18px;max-width:760px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 18px}
-h1{font-size:22px;margin:0}small,.muted{color:#9aabc2}.pill{background:#123b2b;color:#75e0a4;border-radius:20px;padding:6px 10px;font-size:12px}
-.balances,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:#151f30;border:1px solid #27364b;border-radius:16px;padding:14px;margin-bottom:12px}
-.amount{font-size:24px;font-weight:750;margin-top:5px}.tabs{display:flex;gap:8px;margin:12px 0}.tab,button{border:0;border-radius:10px;padding:10px 14px;background:#26364d;color:#fff;font-weight:650}.tab.active{background:#2563eb}
-.coin{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #27364b;padding:12px 0;gap:8px}.coin:first-of-type{border:0}
-.symbol{font-weight:700}.price{font-size:13px;color:#a9b9ce}.signal{font-size:12px;font-weight:800;padding:6px 9px;border-radius:9px;white-space:nowrap}.BUY,.LONG{background:#123e2b;color:#7ce6a8}.SELL,.SHORT{background:#4b2028;color:#ff9ca7}.HOLD{background:#4a3b17;color:#ffdb7d}
-button.primary{background:#2563eb}button:disabled{opacity:.5}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:90px}
-input,select{width:100%;background:#0e1725;color:#fff;border:1px solid #34465e;border-radius:9px;padding:10px;margin:6px 0 10px}
-.notice{font-size:12px;color:#aab8ca;line-height:1.5}.history{font-size:13px;line-height:1.7}.green{color:#7ce6a8}.red{color:#ff9ca7}
-</style></head>
-<body>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#0b1220;color:#eef3fb}*{box-sizing:border-box}body{margin:0;padding:18px;max-width:760px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 18px}h1{font-size:22px;margin:0}small,.muted{color:#9aabc2}.pill{background:#123b2b;color:#75e0a4;border-radius:20px;padding:6px 10px;font-size:12px}.balances{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:#151f30;border:1px solid #27364b;border-radius:16px;padding:14px;margin-bottom:12px}.amount{font-size:24px;font-weight:750;margin-top:5px}.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab,button{border:0;border-radius:10px;padding:10px 14px;background:#26364d;color:#fff;font-weight:650}.tab.active,button.primary{background:#2563eb}.coin{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #27364b;padding:12px 0;gap:8px}.symbol{font-weight:700}.price{font-size:13px;color:#a9b9ce}.signal{font-size:12px;font-weight:800;padding:6px 9px;border-radius:9px;white-space:nowrap}.BUY,.LONG{background:#123e2b;color:#7ce6a8}.SELL,.SHORT{background:#4b2028;color:#ff9ca7}.HOLD{background:#4a3b17;color:#ffdb7d}button:disabled{opacity:.5}input,select{width:100%;background:#0e1725;color:#fff;border:1px solid #34465e;border-radius:9px;padding:10px;margin:6px 0 10px}.actions button{flex:1;min-width:90px}.notice{font-size:12px;color:#aab8ca;line-height:1.5}.history{font-size:13px;line-height:1.7}
+</style></head><body>
 <header><div><h1>KuCoin AI Trading Coach</h1><small>বাংলা Paper Trading Dashboard</small></div><span class="pill">DEMO MODE</span></header>
-<div class="balances">
- <div class="card"><small>SPOT ভার্চুয়াল ব্যালেন্স</small><div class="amount" id="spotBal">100.00 USDT</div></div>
- <div class="card"><small>FUTURES ভার্চুয়াল ব্যালেন্স</small><div class="amount" id="futBal">100.00 USDT</div></div>
-</div>
-<div class="card"><b>বাজার পর্যবেক্ষণ</b> <span class="muted" id="status">দাম লোড হচ্ছে…</span>
- <div class="tabs"><button class="tab active" data-mode="spot">Spot</button><button class="tab" data-mode="futures">Futures</button></div>
- <div id="coins"></div>
- <button class="primary" id="refresh">দাম ও সংকেত রিফ্রেশ</button>
-</div>
-<div class="card">
- <b>আপনার অনুমোদনে Paper Trade</b>
- <label class="muted">কয়েন</label><select id="coin"><option>BTC-USDT</option><option>ETH-USDT</option><option>SOL-USDT</option><option>XRP-USDT</option><option>BNB-USDT</option></select>
- <label class="muted">পরিমাণ (USDT)</label><input id="amount" type="number" min="1" max="100" value="10">
- <div class="actions"><button class="primary" id="buy">Spot Buy</button><button id="sell">Spot Sell</button><button id="long">Futures Long</button><button id="short">Futures Short</button></div>
- <p class="notice">এখানে কোনো KuCoin অর্ডার পাঠানো হয় না। ব্যালেন্স ও ট্রেড এই ব্রাউজারেই ডেমো হিসেবে হিসাব হয়। Futures সিমুলেশনে 1x ধরা হয়েছে।</p>
-</div>
+<div class="balances"><div class="card"><small>SPOT ভার্চুয়াল ব্যালেন্স</small><div class="amount" id="spotBal">100.00 USDT</div></div><div class="card"><small>FUTURES ভার্চুয়াল ব্যালেন্স</small><div class="amount" id="futBal">100.00 USDT</div></div></div>
+<div class="card"><b>বাজার পর্যবেক্ষণ</b> <span class="muted" id="status">ডেটা লোড হচ্ছে…</span><div class="tabs"><button class="tab active">Spot</button><button class="tab">Futures</button></div><div id="coins"></div><button class="primary" id="refresh">দাম ও সংকেত রিফ্রেশ</button><p class="notice">ডেটা KuCoin-এর Public Market API থেকে একটি তৃতীয়-পক্ষ CORS relay হয়ে আসতে পারে। এখানে কোনো API key বা private তথ্য পাঠানো হয় না।</p></div>
+<div class="card"><b>আপনার অনুমোদনে Paper Trade</b><label class="muted">কয়েন</label><select id="coin"><option>BTC-USDT</option><option>ETH-USDT</option><option>SOL-USDT</option><option>XRP-USDT</option><option>BNB-USDT</option></select><label class="muted">পরিমাণ (USDT)</label><input id="amount" type="number" min="1" max="100" value="10"><div class="actions"><button class="primary" id="buy">Spot Buy</button><button id="sell">Spot Sell</button><button id="long">Futures Long</button><button id="short">Futures Short</button></div><p class="notice">এখানে কোনো KuCoin অর্ডার পাঠানো হয় না। সব ট্রেড কাল্পনিক। Futures সিমুলেশনে 1x ধরা হয়েছে।</p></div>
 <div class="card"><b>ট্রেড ইতিহাস</b><div id="history" class="history muted">এখনো কোনো ডেমো ট্রেড নেই।</div></div>
-<p class="notice">বিশ্লেষণটি সাধারণ RSI-ধাঁচের price momentum এবং EMA trend দিয়ে তৈরি সরল নিয়মভিত্তিক সংকেত; এটি আর্থিক পরামর্শ নয় এবং লাভের নিশ্চয়তা দেয় না। ইন্টারনেট/API ব্যর্থ হলে দাম নাও আসতে পারে।</p>
+<p class="notice">সংকেত সরল EMA ও price momentum নিয়মে তৈরি; এটি আর্থিক পরামর্শ নয় এবং লাভের নিশ্চয়তা দেয় না। CORS relay বা KuCoin API অনুপলব্ধ হলে লাইভ ডেটা নাও আসতে পারে।</p>
 <script>
-const symbols=["BTC-USDT","ETH-USDT","SOL-USDT","XRP-USDT","BNB-USDT"];
-let mode="spot", prices={}, candles={}, spot=100,futures=100, positions={}, logs=[];
-const $=id=>document.getElementById(id);
-const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
+const symbols=["BTC-USDT","ETH-USDT","SOL-USDT","XRP-USDT","BNB-USDT"];let prices={},series={},spot=100,futures=100,logs=[];
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:6});
 function ema(a,p){let k=2/(p+1),v=a[0];for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
-function signal(a){if(a.length<30)return ["HOLD","ডেটা কম"];let e9=ema(a.slice(-30),9),e21=ema(a.slice(-30),21),chg=(a.at(-1)-a.at(-15))/a.at(-15)*100;
- if(e9>e21&&chg>0.15)return ["BUY","স্বল্পমেয়াদি ঊর্ধ্বমুখী প্রবণতা"];
- if(e9<e21&&chg<-.15)return ["SELL","স্বল্পমেয়াদি নিম্নমুখী প্রবণতা"];
- return ["HOLD","স্পষ্ট প্রবণতা নেই"];
-}
-async function load(){ $("status").textContent="দাম আপডেট হচ্ছে…";let ok=0;
- for(const s of symbols){try{
-  let r=await fetch("https://api.kucoin.com/api/v1/market/candles?symbol="+s+"&type=1hour");let j=await r.json();
-  if(j.code==="200000"&&j.data?.length){let arr=j.data.slice(0,80).reverse().map(x=>+x[2]);candles[s]=arr;prices[s]=arr.at(-1);ok++}
- }catch(e){}}
- $("status").textContent=ok?`${ok}/5 কয়েনের দাম পাওয়া গেছে`:"API সংযোগ হয়নি—ইন্টারনেট বা API সীমাবদ্ধতা পরীক্ষা করুন";
- render();
-}
-function render(){ $("coins").innerHTML=symbols.map(s=>{let [sig,why]=signal(candles[s]||[]);return `<div class="coin"><div><div class="symbol">${s.replace("-","/")}</div><div class="price">${prices[s]?"$"+fmt(prices[s]):"দাম পাওয়া যায়নি"} · ${why}</div></div><span class="signal ${sig}">${sig==="BUY"?"🟢 BUY":sig==="SELL"?"🔴 SELL":"🟡 HOLD"}</span></div>`}).join("");$("spotBal").textContent=fmt(spot)+" USDT";$("futBal").textContent=fmt(futures)}
-function trade(kind){let s=$("coin").value,amt=+$("amount").value,p=prices[s];if(!p){alert("এই কয়েনের লাইভ দাম পাওয়া যায়নি। আগে Refresh করুন।");return}if(!(amt>0)){alert("সঠিক পরিমাণ লিখুন।");return}
- let side=kind.toLowerCase(),isF=side==="long"||side==="short";if(amt>(isF?futures:spot)){alert("ভার্চুয়াল ব্যালেন্স যথেষ্ট নয়।");return}
- if(!confirm(`${s} · ${kind} · ${amt} USDT\nদাম: ${p}\nডেমো ট্রেড নিশ্চিত করবেন?`))return;
- if(isF)futures-=amt;else spot-=amt;
- logs.unshift(`${new Date().toLocaleString("bn-BD")} — ${s} ${kind}, ${amt} USDT @ ${fmt(p)} (ডেমো)`);
- $("history").innerHTML=logs.slice(0,20).join("<br>");render();
-}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode});
-$("refresh").onclick=load;$("buy").onclick=()=>trade("BUY");$("sell").onclick=()=>trade("SELL");$("long").onclick=()=>trade("LONG");$("short").onclick=()=>trade("SHORT");
-load();setInterval(load,60000);
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+function signal(a){if(a.length<25)return ["HOLD","পর্যাপ্ত ডেটা নেই"];let e9=ema(a.slice(-30),9),e21=ema(a.slice(-30),21),chg=(a.at(-1)-a.at(-15))/a.at(-15)*100;if(e9>e21&&chg>.15)return ["BUY","ঊর্ধ্বমুখী প্রবণতা"];if(e9<e21&&chg<-.15)return ["SELL","নিম্নমুখী প্রবণতা"];return ["HOLD","স্পষ্ট প্রবণতা নেই"]}
+async function getJson(url){const proxied="https://proxy.cors.dev/"+url;const r=await fetch(proxied,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}
+async function load(){ $("status").textContent="KuCoin ডেটা সংযোগ হচ্ছে…";let ok=0,errors=[];for(const s of symbols){try{const u="https://api.kucoin.com/api/v1/market/candles?symbol="+encodeURIComponent(s)+"&type=1hour";const j=await getJson(u);if(j.code!=="200000"||!Array.isArray(j.data)||!j.data.length)throw Error(j.msg||"ডেটা নেই");const a=j.data.slice().reverse().map(x=>Number(x[2])).filter(Number.isFinite);if(a.length<2)throw Error("ক্যান্ডেল কম");series[s]=a;prices[s]=a.at(-1);ok++}catch(e){errors.push(s+": "+e.message)}}
+$("status").textContent=ok===5?"৫/৫ কয়েনের ডেটা এসেছে":ok?`${ok}/৫ কয়েনের ডেটা এসেছে`:"সংযোগ ব্যর্থ: "+(errors[0]||"অজানা সমস্যা");render()}
+function render(){$("coins").innerHTML=symbols.map(s=>{const [sig,why]=signal(series[s]||[]);return `<div class="coin"><div><div class="symbol">${s.replace("-","/")}</div><div class="price">${prices[s]?"$"+fmt(prices[s]):"দাম পাওয়া যায়নি"} · ${why}</div></div><span class="signal ${sig}">${sig==="BUY"?"🟢 BUY":sig==="SELL"?"🔴 SELL":"🟡 HOLD"}</span></div>`}).join("");$("spotBal").textContent=fmt(spot)+" USDT";$("futBal").textContent=fmt(futures)+" USDT"}
+function trade(kind){const s=$("coin").value,amt=+$("amount").value,p=prices[s],isF=["LONG","SHORT"].includes(kind);if(!p){alert("লাইভ দাম পাওয়া যায়নি। Refresh করুন।");return}if(!(amt>0)){alert("সঠিক পরিমাণ লিখুন।");return}if(amt>(isF?futures:spot)){alert("ভার্চুয়াল ব্যালেন্স যথেষ্ট নয়।");return}if(!confirm(`${s} · ${kind} · ${amt} USDT\nদাম: ${fmt(p)}\nডেমো ট্রেড নিশ্চিত করবেন?`))return;if(isF)futures-=amt;else spot-=amt;logs.unshift(`${new Date().toLocaleString("bn-BD")} — ${s} ${kind}, ${amt} USDT @ ${fmt(p)} (ডেমো)`);$("history").innerHTML=logs.slice(0,20).join("<br>");render()}
+$("refresh").onclick=load;$("buy").onclick=()=>trade("BUY");$("sell").onclick=()=>trade("SELL");$("long").onclick=()=>trade("LONG");$("short").onclick=()=>trade("SHORT");load();setInterval(load,60000);if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
