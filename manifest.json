@@ -1,9 +1,10 @@
 {
-  "name": "KuCoin AI Trading Coach",
-  "short_name": "AI Coach",
-  "start_url": "./index.html",
+  "name": "KuCoin AI Trading Coach Demo",
+  "short_name": "KuCoin Coach",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "lang": "bn"
+  "theme_color": "#0b1220",
+  "description": "Bangla paper trading simulator; no real orders."
 }
